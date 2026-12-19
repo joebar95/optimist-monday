@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>OptiMIST Monday</title>
+<script>
+  // GitHub Pages : toute URL inconnue sous /optimist-monday/ renvoie vers l'application (routage par #).
+  var base = '/optimist-monday/';
+  var rest = location.pathname.indexOf(base) === 0 ? location.pathname.slice(base.length) : '';
+  location.replace(base + (rest ? '#/' + rest.replace(/\/$/, '') : '') + location.hash);
+</script></head><body></body></html>
