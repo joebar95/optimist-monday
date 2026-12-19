@@ -1,0 +1,9 @@
+node_modules/
+dist/
+coverage/
+*.log
+.DS_Store
+# Ne jamais publier de données de réunion exportées
+optimist-monday-sauvegarde-*.json
+*.backup.json
+.env*
