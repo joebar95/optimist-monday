@@ -1,38 +1,106 @@
 <!doctype html>
 <html lang="fr">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>OptiMIST Monday</title>
-    <meta name="description" content="OptiMIST Monday — Make Mondays Matter. Préparez et animez la réunion d'équipe du lundi." />
-    <meta name="theme-color" content="#0A1124" />
-    <meta name="color-scheme" content="light dark" />
-    <!-- iOS : application web plein écran -->
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="apple-mobile-web-app-title" content="OptiMIST" />
-    <meta name="format-detection" content="telephone=no" />
-    <link rel="manifest" href="%BASE_URL%manifest.webmanifest" />
-    <link rel="icon" type="image/svg+xml" href="%BASE_URL%icons/icon.svg" />
-    <link rel="icon" type="image/png" sizes="32x32" href="%BASE_URL%icons/favicon-32.png" />
-    <link rel="apple-touch-icon" href="%BASE_URL%icons/apple-touch-icon.png" />
-    <link rel="apple-touch-startup-image" href="%BASE_URL%splash/splash-1320x2868.png" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
-    <link rel="apple-touch-startup-image" href="%BASE_URL%splash/splash-1206x2622.png" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
-    <link rel="apple-touch-startup-image" href="%BASE_URL%splash/splash-1290x2796.png" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
-    <link rel="apple-touch-startup-image" href="%BASE_URL%splash/splash-1179x2556.png" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
-    <link rel="apple-touch-startup-image" href="%BASE_URL%splash/splash-1284x2778.png" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
-    <link rel="apple-touch-startup-image" href="%BASE_URL%splash/splash-1170x2532.png" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
-    <link rel="apple-touch-startup-image" href="%BASE_URL%splash/splash-1125x2436.png" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
-    <link rel="apple-touch-startup-image" href="%BASE_URL%splash/splash-1242x2688.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
-    <link rel="apple-touch-startup-image" href="%BASE_URL%splash/splash-828x1792.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
-    <link rel="apple-touch-startup-image" href="%BASE_URL%splash/splash-1080x2340.png" media="(device-width: 360px) and (device-height: 780px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
-    <link rel="apple-touch-startup-image" href="%BASE_URL%splash/splash-750x1334.png" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
-    <link rel="apple-touch-startup-image" href="%BASE_URL%splash/splash-1242x2208.png" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
-  </head>
-  <body>
-    <div id="root"></div>
-    <noscript>OptiMIST Monday nécessite JavaScript.</noscript>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#101A33">
+<title>Monday Chill · OptiMIST Monday</title>
+<style>
+.mc-root{--night:#101A33;--blue:#3478F6;--violet:#7856FF;--sun:#FFB347;--pink:#FF5E8A;
+  min-height:100dvh;margin:0;color:#fff;font-family:-apple-system,"SF Pro Display",system-ui,sans-serif;
+  background:linear-gradient(180deg,#1a1240 0%,#3b1f6b 35%,#b4466f 70%,#ff9a52 100%);
+  padding:calc(env(safe-area-inset-top) + 20px) 18px calc(env(safe-area-inset-bottom) + 20px);
+  box-sizing:border-box;display:flex;flex-direction:column;gap:16px;overflow:hidden;position:relative}
+body{margin:0;background:#101A33}
+.mc-root *{box-sizing:border-box}
+.mc-sun{position:absolute;left:50%;top:44%;width:260px;height:260px;transform:translateX(-50%);border-radius:50%;
+  background:repeating-linear-gradient(180deg,#ffd36b 0 18px,transparent 18px 26px);opacity:.35;pointer-events:none;z-index:0}
+.mc-skyline{position:absolute;left:0;right:0;bottom:0;height:110px;opacity:.55;pointer-events:none;z-index:0;
+  background:linear-gradient(to top,#0b0820 0 40%,transparent 40%),
+  repeating-linear-gradient(90deg,#0b0820 0 22px,transparent 22px 30px,#0b0820 30px 44px,transparent 44px 58px);
+  -webkit-mask:linear-gradient(to top,#000 60%,transparent);mask:linear-gradient(to top,#000 60%,transparent)}
+.mc-root>section,.mc-root>header,.mc-root>footer{position:relative;z-index:1}
+.mc-title{font-family:Impact,"Arial Narrow Bold","Helvetica Neue",sans-serif;font-size:clamp(38px,12vw,64px);
+  line-height:.9;margin:0;letter-spacing:1px;text-transform:uppercase;color:#fff;
+  text-shadow:3px 3px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000}
+.mc-title span{display:block;color:var(--sun)}
+.mc-sub{margin:6px 0 0;font-style:italic;opacity:.9}
+.mc-card{background:rgba(16,26,51,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,.15);border-radius:20px;padding:16px}
+.mc-label{font-size:12px;letter-spacing:2px;text-transform:uppercase;opacity:.75;margin:0 0 6px}
+.mc-count{font-family:Impact,"Arial Narrow Bold",sans-serif;font-size:clamp(34px,11vw,54px);margin:0;font-variant-numeric:tabular-nums}
+.mc-count.mc-ready{color:#7CFFB2;animation:mc-pulse 1.2s infinite}
+@keyframes mc-pulse{50%{transform:scale(1.04)}}
+.mc-track{font-weight:600;word-break:break-word;margin:0 0 12px}
+.mc-row{display:flex;flex-wrap:wrap;gap:8px}
+.mc-btn{flex:1 1 auto;min-height:46px;border:0;border-radius:14px;padding:10px 14px;font-size:16px;font-weight:600;
+  color:#fff;background:rgba(255,255,255,.14);cursor:pointer}
+.mc-btn:disabled{opacity:.35;cursor:not-allowed}
+.mc-btn:focus-visible,.mc-vol:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.mc-primary{background:linear-gradient(90deg,var(--blue),var(--violet))}
+.mc-danger{background:rgba(255,94,138,.25)}
+.mc-start{width:100%;min-height:60px;font-family:Impact,"Arial Narrow Bold",sans-serif;font-size:24px;letter-spacing:1px;
+  text-transform:uppercase;background:linear-gradient(90deg,var(--sun),var(--pink));color:#1a1240;border-radius:18px}
+.mc-volrow{display:flex;align-items:center;gap:10px;margin-top:12px}
+.mc-vol{flex:1;accent-color:var(--sun);height:32px}
+.mc-status{min-height:1.3em;margin:10px 0 0;font-size:14px}
+.mc-status[data-error="1"]{color:#ffb3c4}
+.mc-bar{height:8px;border-radius:8px;background:rgba(0,0,0,.4);overflow:hidden;margin-top:10px}
+.mc-bar i{display:block;height:100%;width:35%;background:linear-gradient(90deg,var(--sun),var(--pink));animation:mc-load 3s linear infinite}
+.mc-root:not(.mc-playing) .mc-bar i{animation-play-state:paused}
+@keyframes mc-load{from{transform:translateX(-100%)}to{transform:translateX(300%)}}
+.mc-tip{font-family:Impact,"Arial Narrow Bold",sans-serif;font-size:20px;margin:0;text-shadow:2px 2px 0 #000}
+.mc-file{display:none}
+@media (prefers-reduced-motion:reduce){.mc-bar i,.mc-count.mc-ready{animation:none}}
+</style>
+</head>
+<body>
+<main class="mc-root" aria-label="Monday Chill">
+  <div class="mc-sun" aria-hidden="true"></div><div class="mc-skyline" aria-hidden="true"></div>
+  <header>
+    <h1 class="mc-title">OptiMIST<span>Monday Chill</span></h1>
+    <p class="mc-sub">Make Mondays Matter.</p>
+  </header>
+
+  <section class="mc-card" aria-live="polite">
+    <p class="mc-label">Prochaine réunion · <span id="mc-date"></span></p>
+    <p class="mc-count" id="mc-count">--:--:--</p>
+  </section>
+
+  <section class="mc-card">
+    <p class="mc-label">Musique d’intro</p>
+    <p class="mc-track" id="mc-track">Aucune musique importée</p>
+    <div class="mc-row">
+      <button type="button" class="mc-btn mc-primary" id="mc-import">🎵 Importer ma musique</button>
+      <input class="mc-file" id="mc-file" type="file" accept=".m4a,.mp3,.aac,audio/mp4,audio/x-m4a,audio/mpeg,audio/aac">
+    </div>
+    <div class="mc-row" style="margin-top:8px">
+      <button type="button" class="mc-btn" id="mc-play">▶️ Lecture</button>
+      <button type="button" class="mc-btn" id="mc-pause" hidden>⏸ Pause</button>
+      <button type="button" class="mc-btn" id="mc-stop">⏹ Stop</button>
+      <button type="button" class="mc-btn" id="mc-mute" aria-pressed="false">🔇 Son coupé</button>
+      <button type="button" class="mc-btn" id="mc-loop" aria-pressed="true">🔁 Boucle : oui</button>
+    </div>
+    <div class="mc-volrow">
+      <label for="mc-vol">Volume</label>
+      <input class="mc-vol" id="mc-vol" type="range" min="0" max="100" step="1">
+      <span id="mc-vol-val">70 %</span>
+    </div>
+    <div class="mc-row" style="margin-top:8px">
+      <button type="button" class="mc-btn mc-danger" id="mc-remove">🗑 Supprimer la musique</button>
+    </div>
+    <p class="mc-status" id="mc-status" role="status" aria-live="polite"></p>
+  </section>
+
+  <footer>
+    <p class="mc-tip" id="mc-tip" aria-live="off">Innovation is loading…</p>
+    <div class="mc-bar" aria-hidden="true"><i></i></div>
+    <div style="height:14px"></div>
+    <button type="button" class="mc-btn mc-start" id="mc-start">Démarrer la réunion</button>
+  </footer>
+</main>
+<script type="module" src="./chill-app.js"></script>
+</body>
 </html>
